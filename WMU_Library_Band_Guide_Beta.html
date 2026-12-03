@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WMU Library · Band Mentorship Guide (Beta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0b17; --bg2:#171124; --card:#1d1530; --card2:#251b3d; --line:#3a2d57;
+  --purple:#5B2A86; --violet:#9b6fd0; --lilac:#cdb4f0; --gold:#e3b964; --gold2:#f5d99a;
+  --text:#ece6f7; --muted:#a89cc2; --ok:#6fd3a0; --warn:#f2c36b; --bad:#f28b8b;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#2b1946 0%,transparent 60%),radial-gradient(900px 500px at -10% 20%,#1f1236 0%,transparent 60%),var(--bg);color:var(--text);min-height:100vh;line-height:1.55;font-size:15px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.3px}
+a{color:var(--gold2)}
+/* Header */
+header{border-bottom:1px solid var(--line);background:rgba(15,11,23,.75);backdrop-filter:blur(10px);position:sticky;top:0;z-index:50}
+.hwrap{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:14px 22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.crest{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--purple),#2a1347);display:grid;place-items:center;border:1px solid var(--gold);box-shadow:0 0 18px rgba(227,185,100,.18)}
+.crest svg{width:24px;height:24px}
+.brand b{font-family:"Cormorant Garamond",serif;font-size:22px;display:block;line-height:1}
+.brand small{color:var(--muted);font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase}
+.beta{font-size:10.5px;font-weight:700;letter-spacing:1.5px;color:#1a1026;background:var(--gold);padding:3px 8px;border-radius:20px;margin-left:4px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav button{background:none;border:1px solid transparent;color:var(--muted);font:500 13.5px Inter,sans-serif;padding:8px 12px;border-radius:9px;cursor:pointer;transition:.18s}
+nav button:hover{color:var(--text);background:var(--card)}
+nav button.active{color:var(--gold2);border-color:var(--line);background:var(--card)}
+main{max-width:1180px;margin:auto;padding:28px 22px 80px}
+section.view{display:none;animation:fade .35s ease}
+section.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:center;margin-bottom:28px}
+.hero h1{font-size:50px;line-height:1.02;margin-bottom:14px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--muted);font-size:16px;max-width:560px}
+.principle{margin-top:18px;border-left:3px solid var(--gold);padding:10px 14px;background:rgba(91,42,134,.18);border-radius:0 10px 10px 0;font-size:14px;color:var(--lilac)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:16px;cursor:pointer;transition:.2s}
+.tile:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tile .ic{font-size:22px}
+.tile b{display:block;margin:6px 0 2px;font-size:14.5px}
+.tile span{font-size:12.5px;color:var(--muted)}
+/* Cards & forms */
+.card{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px}
+.card h2{font-size:28px;margin-bottom:4px}
+.card h3{font-size:21px;margin-bottom:8px;color:var(--gold2)}
+.sub{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+label.f{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;font-weight:500;letter-spacing:.2px}
+input,select{width:100%;background:#120d1e;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:9px;font:14px Inter,sans-serif;outline:none;transition:.15s}
+input:focus,select:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(155,111,208,.18)}
+input[type=date]{color-scheme:dark}
+.field{margin-bottom:14px}
+.btn{background:linear-gradient(135deg,var(--gold),#c9973e);color:#1a1026;border:none;font:700 14px Inter,sans-serif;padding:11px 18px;border-radius:10px;cursor:pointer;transition:.18s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:none;color:var(--lilac);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--violet)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#140f22;color:var(--muted);padding:8px 13px;border-radius:30px;cursor:pointer;font-size:13.5px;user-select:none;transition:.15s}
+.chip:hover{border-color:var(--violet);color:var(--text)}
+.chip.on{background:rgba(91,42,134,.55);border-color:var(--violet);color:#fff}
+/* stepper */
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps div{flex:1;height:5px;border-radius:5px;background:var(--line);transition:.3s}
+.steps div.done{background:linear-gradient(90deg,var(--violet),var(--gold))}
+.step{display:none}
+.step.active{display:block;animation:fade .3s}
+.steplabel{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;font-weight:600}
+/* rating rows */
+.rrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed #2d2345}
+.rrow:last-child{border-bottom:none}
+.rrow .nm{font-size:14px}
+.rrow .nm small{display:block;color:var(--muted);font-size:11.5px}
+.seg{display:flex;background:#120d1e;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{background:none;border:none;color:var(--muted);padding:7px 11px;font:500 12.5px Inter,sans-serif;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--purple);color:#fff}
+.stars{display:flex;gap:2px}
+.stars span{cursor:pointer;font-size:19px;color:#3d3158;transition:.1s;line-height:1}
+.stars span.on{color:var(--gold)}
+.stars span.half{background:linear-gradient(90deg,var(--gold) 50%,#3d3158 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* results */
+.plan{display:grid;gap:12px}
+.rec{display:grid;grid-template-columns:34px 1fr;gap:12px;background:#150f22;border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:11px;padding:13px 15px}
+.rec.p1{border-left-color:var(--bad)}
+.rec.p2{border-left-color:var(--warn)}
+.rec.p3{border-left-color:var(--ok)}
+.rec .ico{font-size:20px;line-height:1.2}
+.rec b{display:block;font-size:14.5px;margin-bottom:2px}
+.rec p{font-size:13.5px;color:#cfc4e4}
+.rec ul{margin:6px 0 0 18px;font-size:13.3px;color:#cfc4e4}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:middle;font-weight:700}
+.tag.p1{background:rgba(242,139,139,.15);color:var(--bad)}
+.tag.p2{background:rgba(242,195,107,.15);color:var(--warn)}
+.tag.p3{background:rgba(111,211,160,.15);color:var(--ok)}
+.ref{font-size:11.5px;color:var(--violet);margin-top:5px;cursor:pointer;display:inline-block}
+.ref:hover{color:var(--gold2)}
+.score{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.kpi{flex:1;min-width:150px;background:#150f22;border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi small{color:var(--muted);font-size:11.5px;letter-spacing:1px;text-transform:uppercase}
+.kpi b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold2);line-height:1.1}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.bar{height:9px;background:#120d1e;border-radius:9px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--gold));border-radius:9px;transition:width .6s}
+/* timeline */
+.timeline{position:relative;margin-top:10px;padding-left:26px}
+.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--violet),var(--gold))}
+.tl{position:relative;margin-bottom:14px;background:#150f22;border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.tl:before{content:"";position:absolute;left:-23px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--violet)}
+.tl.album:before{border-color:var(--gold);width:14px;height:14px;left:-24px}
+.tl.past{opacity:.55}
+.tl.next{border-color:var(--gold);box-shadow:0 0 0 1px rgba(227,185,100,.25)}
+.tl h4{font-size:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tl h4 span{font-weight:500;color:var(--gold2);font-size:13.5px}
+.tl ul{list-style:none;margin-top:7px;display:grid;gap:4px}
+.tl li{font-size:13px;color:#cfc4e4}
+.tl li b{color:var(--lilac);font-weight:600}
+.note{font-size:12.5px;color:var(--muted);background:rgba(91,42,134,.12);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:12px}
+.big{font-family:"Cormorant Garamond",serif;font-size:42px;color:var(--gold2);line-height:1}
+.status{display:inline-block;padding:5px 11px;border-radius:20px;font-size:12.5px;font-weight:600}
+.status.ok{background:rgba(111,211,160,.13);color:var(--ok)}
+.status.warn{background:rgba(242,195,107,.13);color:var(--warn)}
+.status.bad{background:rgba(242,139,139,.13);color:var(--bad)}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.rung{text-align:center;padding:12px 6px;border-radius:10px;border:1px solid var(--line);background:#150f22;font-size:12.5px;color:var(--muted)}
+.rung b{display:block;font-size:20px;font-family:"Cormorant Garamond",serif;color:var(--text)}
+.rung.hit{border-color:var(--ok);color:var(--ok)}
+.rung.goal{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 14px rgba(227,185,100,.15)}
+.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.songs input{text-align:center;padding:8px}
+.songs label{font-size:11px;color:var(--muted);display:block;text-align:center;margin-bottom:3px}
+/* guide */
+.gsearch{position:relative;margin-bottom:16px}
+.gsec{margin-bottom:14px;background:#150f22;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gsec summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.gsec summary::-webkit-details-marker{display:none}
+.gsec summary:after{content:"+";color:var(--gold)}
+.gsec[open] summary:after{content:"–"}
+.gsec .gb{padding:0 18px 16px;color:#d6cce9;font-size:14px}
+.gsec .gb ul{margin:6px 0 10px 20px}
+.gsec .gb p{margin-bottom:8px}
+.gsec .gb table{border-collapse:collapse;margin:8px 0;font-size:13.5px}
+.gsec .gb td,.gsec .gb th{border:1px solid var(--line);padding:6px 12px}
+.gsec .gb th{background:var(--purple)}
+.open-sec{color:var(--warn);font-style:italic}
+mark{background:rgba(227,185,100,.35);color:#fff;border-radius:3px}
+footer{max-width:1180px;margin:auto;padding:20px 22px 40px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card2);border:1px solid var(--gold);color:var(--gold2);padding:10px 18px;border-radius:10px;font-size:13.5px;transition:.3s;z-index:99;opacity:0;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+@media(max-width:860px){.hero,.grid2,.grid3{grid-template-columns:1fr}.hero h1{font-size:38px}.ladder{grid-template-columns:1fr 1fr}nav{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="#" onclick="go('home');return false">
+      <div class="crest"><svg viewBox="0 0 24 24" fill="none" stroke="#e3b964" stroke-width="1.6"><path d="M4 19V6a2 2 0 0 1 2-2h5v15H6a2 2 0 0 0-2 2"/><path d="M20 19V6a2 2 0 0 0-2-2h-5v15h5a2 2 0 0 1 2 2"/><path d="M16 8.5v4.2a1.3 1.3 0 1 1-.8-1.2"/></svg></div>
+      <div><b>WMU Library <span class="beta">BETA</span></b><small>Band Mentorship Guide</small></div>
+    </a>
+    <nav id="nav">
+      <button data-v="home" class="active">Home</button>
+      <button data-v="diag">My Band</button>
+      <button data-v="release">Release Planner</button>
+      <button data-v="rep">Repertoire</button>
+      <button data-v="shows">Shows & Stadiums</button>
+      <button data-v="rank">Ranking</button>
+      <button data-v="guide">Guide</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view active" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>Your band's career,<br><em>mentored</em> step by step.</h1>
+      <p>Tell the Library where your band stands today and it builds a personal action plan from the community guide — then plan releases, rotate repertoires, time stadiums and chase the ranking with the calculators.</p>
+      <div class="principle">✦ Core principle: prepare first, then progress. Strong shows, popularity, exposure and sales are connected — each stage depends on the foundation built before it.</div>
+      <div class="row" style="margin-top:20px">
+        <button class="btn" onclick="go('diag')">Start my band check-up →</button>
+        <button class="btn ghost" onclick="go('guide')">Read the guide</button>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile" onclick="go('diag')"><div class="ic">🩺</div><b>Band check-up</b><span>Attributes, skills & status → personal plan</span></div>
+      <div class="tile" onclick="go('release')"><div class="ic">💿</div><b>Release planner</b><span>4 singles + 1 album, on a 112-day cycle</span></div>
+      <div class="tile" onclick="go('rep')"><div class="ic">⏳</div><b>Repertoire clock</b><span>Set songs today — know when to rotate</span></div>
+      <div class="tile" onclick="go('shows')"><div class="ic">🏟️</div><b>Shows & stadiums</b><span>GSG ladder, setlist check, stadium timing</span></div>
+      <div class="tile" onclick="go('rank')"><div class="ic">🏆</div><b>Ranking & Full Effect</b><span>See when your albums overlap</span></div>
+      <div class="tile" onclick="go('guide')"><div class="ic">📖</div><b>The guide</b><span>Searchable reference, all sections</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Game clock at a glance</h3>
+    <div class="score">
+      <div class="kpi"><small>One game year</small><b>56 days</b><span>Repertoire rotation interval</span></div>
+      <div class="kpi"><small>Single cadence</small><b>28 days</b><span>One single per cycle</span></div>
+      <div class="kpi"><small>Album cadence</small><b>112 days</b><span>4 singles + 1 full-length</span></div>
+      <div class="kpi"><small>Christmas</small><b>+15%</b><span>Record sales boost in-game</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNOSIS -->
+<section class="view" id="v-diag">
+  <div class="card">
+    <h2>Band check-up</h2>
+    <p class="sub">Answer a few quick questions. Your answers stay in this browser only and the plan is built strictly from the guide.</p>
+    <div class="steps" id="stepbar"><div></div><div></div><div></div><div></div><div></div></div>
+
+    <!-- step 1 -->
+    <div class="step active" data-step="0">
+      <div class="steplabel">Step 1 of 5 · The act</div>
+      <h3>How is your band formed?</h3>
+      <div class="field"><label class="f">Formation</label>
+        <div class="chips" data-single="formation">
+          <span class="chip" data-val="solo">Solo</span><span class="chip" data-val="duo">Duo</span><span class="chip" data-val="trio">Trio</span><span class="chip" data-val="quartet">Quartet</span><span class="chip" data-val="quintet">Quintet</span>
+        </div></div>
+      <div class="field"><label class="f">Characters on your account</label>
+        <div class="chips" data-single="chars">
+          <span class="chip" data-val="1">Only one</span><span class="chip" data-val="many">More than one</span>
+        </div></div>
+      <div class="field"><label class="f">What is your main goal right now? (pick any)</label>
+        <div class="chips" data-multi="goals">
+          <span class="chip" data-val="ranking">Climb the ranking</span><span class="chip" data-val="gsg">Reach GSG shows</span><span class="chip" data-val="sales">Grow sales</span><span class="chip" data-val="bigbang">Big Bang / Popopalooza</span><span class="chip" data-val="festival">Popmundo Festival</span>
+        </div></div>
+    </div>
+
+    <!-- step 2 -->
+    <div class="step" data-step="1">
+      <div class="steplabel">Step 2 of 5 · Your role</div>
+      <h3>What does your character do in the band?</h3>
+      <div class="field"><label class="f">Stage role(s)</label>
+        <div class="chips" data-multi="roles">
+          <span class="chip" data-val="vocals">Lead Vocals</span><span class="chip" data-val="dancer">Dancer</span><span class="chip" data-val="instrument">Instrumentalist</span>
+        </div></div>
+      <div class="grid2">
+        <div class="field"><label class="f">Band genre</label>
+          <select id="genre"><option value="">Choose…</option><option>Pop</option><option>Electronica</option><option>Rock</option><option>Other genre</option></select></div>
+        <div class="field"><label class="f">Who performs the stage events?</label>
+          <select id="stager"><option value="me">This character</option><option value="other">Another band member</option><option value="unsure">Not decided yet</option></select></div>
+      </div>
+      <div class="field"><label class="f">Which off-stage jobs does this character handle?</label>
+        <div class="chips" data-multi="jobs">
+          <span class="chip" data-val="media">Media</span><span class="chip" data-val="production">Record production</span><span class="chip" data-val="songwriting">Songwriting</span><span class="chip" data-val="video">Music videos</span>
+        </div></div>
+    </div>
+
+    <!-- step 3 -->
+    <div class="step" data-step="2">
+      <div class="steplabel">Step 3 of 5 · Attributes</div>
+      <h3>How are your essential attributes?</h3>
+      <p class="sub">Rough self-assessment is enough.</p>
+      <div id="attrList"></div>
+    </div>
+
+    <!-- step 4 -->
+    <div class="step" data-step="3">
+      <div class="steplabel">Step 4 of 5 · Skills</div>
+      <h3>Rate your skills (stars)</h3>
+      <p class="sub">Only the skills relevant to the roles and jobs you picked are shown. Click a star; click again on the same star to set a half star.</p>
+      <div id="skillList"></div>
+    </div>
+
+    <!-- step 5 -->
+    <div class="step" data-step="4">
+      <div class="steplabel">Step 5 of 5 · Current status</div>
+      <h3>Where does the band stand today?</h3>
+      <div class="grid3">
+        <div class="field"><label class="f">Best recent show rating (0–26)</label><input type="number" id="showRating" min="0" max="26" placeholder="e.g. 18"></div>
+        <div class="field"><label class="f">Average tickets per show</label><input type="number" id="tickets" min="0" placeholder="e.g. 12000"></div>
+        <div class="field"><label class="f">Fame in your main city (0–26)</label><input type="number" id="cityFame" min="0" max="26" placeholder="e.g. 13"></div>
+        <div class="field"><label class="f">Which tour are you on?</label><select id="tour"><option value="first">First tour</option><option value="later">Second tour or later</option><option value="none">Not touring yet</option></select></div>
+        <div class="field"><label class="f">Repertoire made of…</label><select id="repType"><option value="original">Original songs</option><option value="purchased">Purchased songs</option><option value="covers">Covers</option><option value="mixed">Mixed</option></select></div>
+        <div class="field"><label class="f">Average song quality (0–24)</label><input type="number" id="songQ" min="0" max="24" step="0.1" placeholder="e.g. 22.5"></div>
+        <div class="field"><label class="f">Date current repertoire was set</label><input type="date" id="repDate"></div>
+        <div class="field"><label class="f">Last single release date</label><input type="date" id="lastSingle"></div>
+        <div class="field"><label class="f">Last full-length album date</label><input type="date" id="lastAlbum"></div>
+      </div>
+      <div class="field"><label class="f">Current setlist</label>
+        <div class="chips" data-multi="setlist">
+          <span class="chip" data-val="nine">9 stage events (incl. Leave Stage)</span><span class="chip" data-val="eleven">11 songs</span><span class="chip" data-val="encore">Encore set</span><span class="chip" data-val="twoone">Events with 2 skills + 1 attribute</span><span class="chip" data-val="subgenre">Singles in the popular subgenre</span>
+        </div></div>
+    </div>
+
+    <div class="row" style="justify-content:space-between;margin-top:8px">
+      <button class="btn ghost" id="prevBtn" onclick="stepGo(-1)">← Back</button>
+      <div class="row"><button class="btn ghost" onclick="resetAll()">Reset</button><button class="btn" id="nextBtn" onclick="stepGo(1)">Next →</button></div>
+    </div>
+  </div>
+
+  <div id="planOut"></div>
+</section>
+
+<!-- RELEASE PLANNER -->
+<section class="view" id="v-release">
+  <div class="card">
+    <h2>Release planner</h2>
+    <p class="sub">The standard plan: one single every 28 days, one full-length album every 112 days — a complete cycle of <b>4 singles + 1 album</b>.</p>
+    <div class="grid3">
+      <div class="field"><label class="f">Single 1 release date (cycle start)</label><input type="date" id="cycleStart"></div>
+      <div class="field"><label class="f">How many cycles to show</label><select id="cycleN"><option value="1">1 cycle (112 days)</option><option value="2">2 cycles (224 days)</option></select></div>
+      <div class="field"><label class="f">Start performing the A-side</label><select id="preDays"><option value="18">18 days before release</option><option value="17">17 days before</option><option value="16">16 days before</option><option value="15">15 days before</option></select></div>
+    </div>
+    <div class="row"><button class="btn" onclick="buildRelease()">Build my calendar</button><button class="btn ghost" onclick="copyRelease()">Copy as text</button></div>
+    <div class="note">The 15–18 day pre-release window comes from bands that usually sell around 10,000 tickets on a double tour — adjust to your own needs and strategy. The guide specifies the weekdays (music video on Saturday or Sunday, release party on Tuesday); the dates shown are the nearest matching days around each release.</div>
+  </div>
+  <div class="card" id="relOut" style="display:none"></div>
+</section>
+
+<!-- REPERTOIRE -->
+<section class="view" id="v-rep">
+  <div class="grid2">
+    <div class="card">
+      <h2>Repertoire clock</h2>
+      <p class="sub">“I'm setting my songs today — when do I change them again?”</p>
+      <div class="field"><label class="f">Date the repertoire was set</label><input type="date" id="repStart"></div>
+      <button class="btn" onclick="calcRep()">Calculate</button>
+      <div id="repOut" style="margin-top:18px"></div>
+    </div>
+    <div class="card">
+      <h2>Song market estimate</h2>
+      <p class="sub">A purchased repertoire around 23/24 quality costs roughly 3M per song.</p>
+      <div class="grid2">
+        <div class="field"><label class="f">Songs to buy</label><input type="number" id="buyN" value="11" min="1"></div>
+        <div class="field"><label class="f">Price per song (M)</label><input type="number" id="buyP" value="3" step="0.1" min="0"></div>
+      </div>
+      <button class="btn" onclick="calcBuy()">Estimate</button>
+      <div id="buyOut" style="margin-top:18px"></div>
+      <div class="note">First tour? Starting with an original repertoire is not recommended — early ticket sales are too low. Covers or purchased songs are the better use of resources at this stage.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWS -->
+<section class="view" id="v-shows">
+  <div class="card">
+    <h2>Road to GSG</h2>
+    <p class="sub">GSG — God Smackingly Glorious — is the 26/26 show rating. Set gradual goals.</p>
+    <div class="grid3"><div class="field"><label class="f">Your best current rating (0–26)</label><input type="number" id="ladderIn" min="0" max="26" placeholder="e.g. 19" oninput="drawLadder()"></div></div>
+    <div class="ladder" id="ladder"></div>
+    <div id="ladderMsg" class="note"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Setlist checker</h3>
+      <p class="sub">Usual structure: 9 stage events (incl. Leave Stage), 11 songs, 1 of them as the encore.</p>
+      <div class="grid2">
+        <div class="field"><label class="f">Stage events</label><input type="number" id="slEv" value="9" min="0"></div>
+        <div class="field"><label class="f">Events using 2 skills + 1 attribute</label><input type="number" id="slEv21" value="0" min="0"></div>
+      </div>
+      <div class="row" style="margin-bottom:12px">
+        <span class="chip" id="slLeave" onclick="this.classList.toggle('on')">Leave Stage included</span>
+        <span class="chip" id="slEncore" onclick="this.classList.toggle('on')">Encore song chosen</span>
+      </div>
+      <label class="f">Song qualities (leave empty for unused slots)</label>
+      <div class="songs" id="songGrid"></div>
+      <div class="row" style="margin-top:14px"><button class="btn" onclick="checkSet()">Check setlist</button></div>
+      <div id="setOut" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card">
+      <h3>Stadium readiness</h3>
+      <p class="sub">Stadiums give roughly 4%–6% song popularity, according to ticket sales. Sales are capped at 35,000.</p>
+      <div class="grid2">
+        <div class="field"><label class="f">Fame in the city (0–26)</label><input type="number" id="stFame" min="0" max="26" placeholder="e.g. 14"></div>
+        <div class="field"><label class="f">Expected tickets</label><input type="number" id="stTix" min="0" max="35000" placeholder="e.g. 26000"></div>
+      </div>
+      <div class="field"><label class="f">Days since repertoire was set</label><input type="number" id="stDays" min="0" placeholder="e.g. 27"></div>
+      <button class="btn" onclick="checkStadium()">Check</button>
+      <div id="stOut" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RANKING -->
+<section class="view" id="v-rank">
+  <div class="card">
+    <h2>Ranking & Full Effect</h2>
+    <p class="sub">Albums count for sales over the last <b>3 game years (168 days)</b>; singles over the last <b>2 game years (112 days)</b>. The <b>Full Effect</b> happens while your last two albums are both counting at the same time — your best window to peak in your genre ranking and the WIW.</p>
+    <div class="grid3">
+      <div class="field"><label class="f">Previous album release</label><input type="date" id="alb1"></div>
+      <div class="field"><label class="f">Latest album release</label><input type="date" id="alb2"></div>
+      <div class="field"><label class="f">Latest single release (optional)</label><input type="date" id="sgl"></div>
+    </div>
+    <button class="btn" onclick="calcRank()">Calculate windows</button>
+    <div id="rankOut" style="margin-top:18px"></div>
+  </div>
+  <div class="card">
+    <h3>The five ranking areas</h3>
+    <div class="grid3" style="grid-template-columns:repeat(5,1fr)" id="rankAreas"></div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section class="view" id="v-guide">
+  <div class="card">
+    <h2>The guide</h2>
+    <p class="sub">Community review draft. Sections marked as open are waiting for contributors with direct game experience.</p>
+    <div class="gsearch"><input id="gq" placeholder="Search the guide… (e.g. stadium, B-side, quintet)" oninput="renderGuide()"></div>
+    <div id="guideOut"></div>
+  </div>
+</section>
+</main>
+
+<footer>WMU Library · Popmundo Band Mentorship Guide — interactive beta. Built from the community working draft; unconfirmed mechanics are not presented as guidance. Answers are stored only in your browser.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------- Utilities ---------------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const DAY=864e5;
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const parse=v=>{if(!v)return null;const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const diff=(a,b)=>Math.round((b-a)/DAY);
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
+function nearestDow(d,dows){ // first date on/after d matching weekday list
+  for(let i=0;i<7;i++){const x=add(d,i);if(dows.includes(x.getDay()))return x}
+}
+function go(v){$$('section.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));$$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));window.scrollTo({top:0});if(v==='guide')renderGuide()}
+$$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+
+/* ---------------- State ---------------- */
+let S=JSON.parse(localStorage.getItem('wmu_beta')||'{}');
+S.attrs=S.attrs||{};S.skills=S.skills||{};S.goals=S.goals||[];S.roles=S.roles||[];S.jobs=S.jobs||[];S.setlist=S.setlist||[];
+const save=()=>localStorage.setItem('wmu_beta',JSON.stringify(S));
+
+/* chips */
+$$('[data-single]').forEach(g=>{const k=g.dataset.single;g.querySelectorAll('.chip').forEach(c=>{if(S[k]===c.dataset.val)c.classList.add('on');c.onclick=()=>{g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');S[k]=c.dataset.val;save()}})});
+$$('[data-multi]').forEach(g=>{const k=g.dataset.multi;g.querySelectorAll('.chip').forEach(c=>{if(S[k].includes(c.dataset.val))c.classList.add('on');c.onclick=()=>{c.classList.toggle('on');S[k]=[...g.querySelectorAll('.chip.on')].map(x=>x.dataset.val);save()}})});
+['genre','stager','showRating','tickets','cityFame','tour','repType','songQ','repDate','lastSingle','lastAlbum'].forEach(id=>{const el=$('#'+id);if(S[id]!==undefined)el.value=S[id];el.addEventListener('change',()=>{S[id]=el.value;save()})});
+
+/* ---------------- Attributes ---------------- */
+const ATTRS=['Musicality','Intelligence','Charm','Looks','Voice','Constitution'];
+const LVL=['Weak','Developing','Strong'];
+function renderAttrs(){
+  $('#attrList').innerHTML=ATTRS.map(a=>`<div class="rrow"><div class="nm">${a}</div><div class="seg" data-attr="${a}">${LVL.map((l,i)=>`<button class="${S.attrs[a]===i?'on':''}" data-i="${i}">${l}</button>`).join('')}</div></div>`).join('');
+  $$('#attrList .seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.attrs[s.dataset.attr]=+b.dataset.i;save();renderAttrs()}));
+}
+
+/* ---------------- Skills (built from roles/jobs) ---------------- */
+function skillGroups(){
+  const g=[],genre=S.genre&&S.genre!=='Other genre'?S.genre:'Genre';
+  const stage=[[`${genre} (genre skill)`,'genre'],['Basic Showmanship'],['Professional Showmanship'],['Basic Sex Appeal'],['Fashion']];
+  if(S.roles.includes('vocals'))stage.push(['Basic Singing'],['Lead Vocals']);
+  if(S.roles.includes('dancer'))stage.push(['Basic Dancing'],['Professional Dancing']);
+  if(S.roles.includes('instrument'))stage.push(['Basic instrument skill'],['Specific instrument skill']);
+  g.push(['Stage performance',stage]);
+  if(S.jobs.includes('media'))g.push(['Media — Spin Doctor Mastery path',[['Basic Media Manipulation'],['Public Relations'],['Rhetoric']]]);
+  if(S.jobs.includes('production'))g.push(['Record production',[['Basic Record Production'],[`${genre} (genre of the record)`,'genre']]]);
+  if(S.jobs.includes('songwriting'))g.push(['Songwriting',[['Basic Composing'],['Basic Lyrics'],['Composing specialization (e.g. Floorfillers)']]]);
+  if(S.jobs.includes('video'))g.push(['Music videos',[['Basic Acting'],['Basic Photography'],['Motion Picture Photography']]]);
+  return g;
+}
+function starHTML(name){const v=S.skills[name]||0;let h='';for(let i=1;i<=5;i++){const c=v>=i?'on':(v>=i-.5?'half':'');h+=`<span class="${c}" data-s="${name}" data-i="${i}">★</span>`}return `<div class="stars">${h}</div>`}
+function renderSkills(){
+  $('#skillList').innerHTML=skillGroups().map(([t,list])=>`<div style="margin:6px 0 14px"><div class="steplabel" style="color:var(--lilac)">${t}</div>${list.map(([n])=>`<div class="rrow"><div class="nm">${n}</div>${starHTML(n)}</div>`).join('')}</div>`).join('');
+  $$('#skillList .stars span').forEach(s=>s.onclick=()=>{const n=s.dataset.s,i=+s.dataset.i,cur=S.skills[n]||0;S.skills[n]=cur===i?i-.5:i;save();renderSkills()});
+}
+
+/* ---------------- Stepper ---------------- */
+let step=0;const STEPS=5;
+function showStep(){$$('.step').forEach(s=>s.classList.toggle('active',+s.dataset.step===step));$$('#stepbar div').forEach((d,i)=>d.classList.toggle('done',i<=step));$('#prevBtn').style.visibility=step?'visible':'hidden';$('#nextBtn').textContent=step===STEPS-1?'Build my plan ✦':'Next →';if(step===2)renderAttrs();if(step===3)renderSkills()}
+function stepGo(d){
+  if(d>0&&step===0&&!S.formation){toast('Pick your formation first');return}
+  if(d>0&&step===STEPS-1){buildPlan();return}
+  step=Math.max(0,Math.min(STEPS-1,step+d));showStep();
+}
+function resetAll(){if(!confirm('Clear all your answers?'))return;localStorage.removeItem('wmu_beta');location.reload()}
+
+/* ---------------- Plan engine ---------------- */
+const GOALS=[[15,'Splendid'],[21,'Perfect'],[24,'Earth Shaking'],[26,'God Smackingly Glorious']];
+function buildPlan(){
+  const R=[];const add_=(p,ico,title,text,ref,list)=>R.push({p,ico,title,text,ref,list});
+  const F=S.formation, multi=F&&F!=='solo';
+  const num=id=>S[id]===undefined||S[id]===''?null:+S[id];
+  const rating=num('showRating'),tix=num('tickets'),fame=num('cityFame'),q=num('songQ');
+
+  // Attributes
+  const weak=ATTRS.filter(a=>S.attrs[a]===0),dev=ATTRS.filter(a=>S.attrs[a]===1),unset=ATTRS.filter(a=>S.attrs[a]===undefined);
+  if(weak.length)add_(1,'🧬','Build your foundation attributes',`Weak: ${weak.join(', ')}. These attributes support the whole musical career — develop them together with the relevant skills. There is no fixed order: prioritise according to your role and the band's current needs.`,'s1');
+  if(dev.length)add_(2,'🧬','Keep developing attributes',`Still developing: ${dev.join(', ')}.`,'s1');
+  if(unset.length===6)add_(2,'🧬','Rate your attributes','You skipped the attribute step — go back to Step 3 so the plan can check your foundation.','s1');
+
+  // Stage skills
+  const groups=skillGroups();
+  const stage=groups[0][1].map(x=>x[0]);
+  const lowStage=stage.filter(n=>(S.skills[n]||0)<5);
+  const meStager=S.stager==='me'||F==='solo';
+  if(lowStage.length){
+    add_(lowStage.some(n=>(S.skills[n]||0)<3)?1:2,'🎤','Stage skills below 5 stars',`To work toward a 4.5-star stage performance — and, later, GSG — your character needs these skills matching the band's genre and your role.`,'s2',lowStage.map(n=>`${n}: ${S.skills[n]||0}★`));
+  }
+  if(S.roles.length===0)add_(2,'🎸','Define your stage role','Instrument skills must match your role: e.g. Basic Singing + Lead Vocals, or Basic Dancing + Professional Dancing. A character who is both Lead Vocals and Dancer needs both paths.','s2');
+  if(S.roles.includes('vocals')&&S.roles.includes('dancer'))add_(3,'💃','Double role: two skill paths','As Lead Vocals and Dancer you need both paths: Basic Singing + Lead Vocals and Basic Dancing + Professional Dancing.','s2');
+
+  // Stage events
+  if(F==='solo')add_(2,'🎭','You perform every stage event','As a solo artist there is only one character in the act, so you must cover every stage event. Remember: stage events are chosen by their skill/attribute requirements — they are not rehearsed; songs are.','s22');
+  else if(S.stager==='unsure')add_(1,'🎭','Choose your stage-events performer',`From a duo onward, one member can perform all stage events while the others only need the essential skills for the desired stage performance rating. Decide who that member is.`,'s22');
+  else if(S.stager==='other')add_(3,'🎭','Stage events are covered by a bandmate','You only need the essential skills required for the desired stage performance rating.','s22');
+
+  // Off-stage jobs
+  if(S.chars==='1'&&S.jobs.length>=2)add_(2,'🧑‍🤝‍🧑','Consider a support character',`You're handling ${S.jobs.length} off-stage jobs with one character. The game gets easier with more than one character on your account: a support character can compose, produce albums and direct music videos, so your main character doesn't need those skills.`,'s26');
+  if(S.chars==='many'&&S.jobs.some(j=>['production','songwriting','video'].includes(j)))add_(3,'🧑‍🤝‍🧑','Split jobs across your characters','You have more than one character — move songwriting, production and video direction to a support character if you haven\'t already.','s26');
+  if(S.jobs.includes('media')){const m=['Basic Media Manipulation','Public Relations','Rhetoric'].filter(n=>(S.skills[n]||0)<5);if(m.length)add_(2,'📰','Media: Spin Doctor Mastery','The main media specialization is built through Basic Media Manipulation, Public Relations and Rhetoric.','s23',m.map(n=>`${n}: ${S.skills[n]||0}★`))}
+  if(S.jobs.includes('video')&&(S.skills['Basic Photography']||0)<5)add_(3,'🎬','Photography first','Basic Photography is the prerequisite for Motion Picture Photography.','s26');
+  if(S.jobs.includes('production')&&!S.genre)add_(2,'🎚️','Producing needs the genre skill','You must have the genre skill for the record you produce, alongside Basic Record Production.','s24');
+
+  // Formation notes
+  const FN={
+    solo:['Solo: easiest media, heaviest workload','Media gains and exposure come easier than in any other formation, but you compose, rehearse, plan and manage alone. A full 26/26 repertoire is extremely difficult — not essential for ranking, but a big challenge for Big Bang or Popopalooza.'],
+    duo:['Duo: split the work','Divide the workload and organise your XP and gains routine carefully. Both characters still rehearse songs; a full top-quality repertoire can still be hard — buy songs from the market when needed.'],
+    trio:['Trio: section still open','The trio section of the guide is waiting for a contributor with direct trio experience. Meanwhile, the general guidance on shows, releases and sales applies.'],
+    quartet:['Quartet: coordinate the media','More songs and hits are easier, but everyone must rehearse and talk to the media. Four members together have the media efficiency of one solo artist; one inactive member affects the band.'],
+    quintet:['Quintet: the meta — if you coordinate','Easiest formation to build a complete repertoire and gather hits. The cost is coordination: five characters rehearsing and all five active with the media.']};
+  if(F)add_(3,'👥',FN[F][0],FN[F][1],'s7');
+  if(S.goals.includes('bigbang')&&F==='solo')add_(1,'🏆','Big Bang / Popopalooza as a solo act','These competitions require a complete 26/26 repertoire, which is extremely difficult solo. Plan song purchases from the market early.','s7');
+  if(S.goals.includes('festival'))add_(3,'🎪','Popmundo Festival','The current format requires only three hits, which makes it accessible to every formation.','s7');
+
+  // Shows
+  if(rating!==null){const nxt=GOALS.find(g=>g[0]>rating);
+    if(nxt)add_(rating<15?1:2,'⭐',`Next show goal: ${nxt[1]} (${nxt[0]}/26)`,`Your best show is ${rating}/26. GSG is a consequence of preparation: essential attributes, 5-star skills, strong songs and an organised setlist.`,'s11');
+    else add_(3,'⭐','GSG reached','You are at God Smackingly Glorious — keep the foundation and the repertoire popularity up.','s11');}
+  const sl=S.setlist;
+  const miss=[];if(!sl.includes('nine'))miss.push('9 stage events, including Leave Stage');if(!sl.includes('eleven'))miss.push('11 songs');if(!sl.includes('encore'))miss.push('1 of the 11 songs as encore');if(!sl.includes('twoone'))miss.push('prefer events requiring two skills + one attribute');
+  if(miss.length)add_(2,'📋','Tune your setlist','Missing from the usual structure:','s6',miss);
+
+  // Repertoire
+  if(q!==null&&q<23)add_(1,'🎼','Raise song quality',`Your average is ${q}. Prefer original songs averaging above 23 — ideally 24/24.${(F==='solo'||F==='duo')?' As a '+F+', buying from the song market is recommended when needed.':''}`,'s6');
+  if(S.tour==='first'&&S.repType==='original')add_(1,'🚌','First tour with originals? Swap them','Not recommended — early ticket sales are too low and it wastes resources. Use covers or purchased songs; a 23/24 purchased repertoire costs roughly 30M–33M (≈3M per song).','s14');
+  if(S.tour==='later')add_(3,'🚌','Later tours: replace freely','From the second tour on, ticket sales should be better and the new repertoire\'s popularity can rise normally through touring.','s15');
+  const rd=parse(S.repDate);
+  if(rd){const d=diff(rd,today());
+    if(d>=56)add_(1,'⏳','Time to rotate your repertoire',`It was set ${d} days ago. Repertoires should change every 56 days (one game year) — rotation was due on ${fmt(add(rd,56))}.`,'s13');
+    else if(d>=26)add_(2,'⏳','Repertoire hit its natural limit',`Day ${d}: after ~26 days the repertoire usually stops growing on its own and needs a boost — stadium shows. Rotate on ${fmt(add(rd,56))}.`,'s12');
+    else add_(3,'⏳',`Repertoire: day ${d} of 56`,`Natural limit around ${fmt(add(rd,26))}; rotate on ${fmt(add(rd,56))}.`,'s13');}
+
+  // Stadium
+  if(fame!==null){
+    if(fame>=14)add_(2,'🏟️','You can start stadium shows',`City fame ${fame}: from ~14–15 the band may sell around 24,000–28,000 tickets — enough to push the repertoire to ~77% popularity. Full stadium benefit needs ~33,000+ tickets (cap 35,000).${tix!==null?` Your current average is ${tix.toLocaleString()}.`:''}`,'s12');
+    else add_(3,'🏟️','Not stadium time yet',`City fame ${fame}. The recommendation is to start stadiums at around 14–15 fame in the city.`,'s12');}
+
+  // Releases
+  const ls=parse(S.lastSingle),la=parse(S.lastAlbum);
+  if(ls){const d=diff(ls,today()),nx=add(ls,28);
+    add_(d>28?1:3,'💿',d>28?'Your single cycle is overdue':`Next single: ${fmt(nx)}`,d>28?`Last single was ${d} days ago — the standard plan is one every 28 days. Next single should have been on ${fmt(nx)}.`:`Start performing its A-side between ${fmt(add(nx,-18))} and ${fmt(add(nx,-15))}. Music video on a Saturday or Sunday, release party on a Tuesday.`,'s3');}
+  else add_(2,'💿','Set up your release cycle','One single every 28 days, one album every 112 days: 4 singles + 1 album. Use the Release Planner.','s3');
+  if(!sl.includes('subgenre'))add_(2,'🎯','Record singles in the popular subgenre','Both A-side and B-side should follow the current popular subgenre: Charts > Genre Popularity > Subgenre. A-side: generally 26/26, as popular as possible. B-side: no more than the 18% popularity ceiling.','s8');
+  if(la){const d=diff(la,today());add_(d>112?1:3,'📀',d>112?'Album overdue':`Next album: ${fmt(add(la,112))}`,d>112?`Last album was ${d} days ago — standard cadence is 112 days.`:`Album sales count toward the ranking for 168 days, until ${fmt(add(la,168))}. Release the next one on time to keep the Full Effect.`,'s5');}
+  if(S.goals.includes('sales'))add_(3,'📈','Sales are a long game','Good show ratings + exposure + popularity = more sales. Stay consistent and the cascade builds over time.','s10');
+
+  // render
+  R.sort((a,b)=>a.p-b.p);
+  const c1=R.filter(r=>r.p===1).length,c2=R.filter(r=>r.p===2).length;
+  const attrScore=ATTRS.reduce((s,a)=>s+(S.attrs[a]||0),0)/12*100;
+  const skillScore=stage.length?stage.reduce((s,n)=>s+(S.skills[n]||0),0)/(stage.length*5)*100:0;
+  const P={1:'Now',2:'Next',3:'Good to know'};
+  $('#planOut').innerHTML=`<div class="card"><h2>Your personal plan</h2><p class="sub">${F?F[0].toUpperCase()+F.slice(1):''}${S.genre?' · '+S.genre:''} · ${c1} urgent, ${c2} next steps</p>
+  <div class="score">
+    <div class="kpi"><small>Attribute foundation</small><b>${Math.round(attrScore)}%</b><div class="bar"><i style="width:${attrScore}%"></i></div></div>
+    <div class="kpi"><small>Stage skills</small><b>${Math.round(skillScore)}%</b><div class="bar"><i style="width:${skillScore}%"></i></div></div>
+    <div class="kpi"><small>Show rating</small><b>${rating!==null?rating+'/26':'—'}</b><div class="bar"><i style="width:${rating!==null?rating/26*100:0}%"></i></div></div>
+  </div>
+  <div class="plan">${R.map(r=>`<div class="rec p${r.p}"><div class="ico">${r.ico}</div><div><b>${r.title}<span class="tag p${r.p}">${P[r.p]}</span></b><p>${r.text}</p>${r.list?`<ul>${r.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<span class="ref" onclick="openGuide('${r.ref}')">→ guide section</span></div></div>`).join('')}</div></div>`;
+  $('#planOut').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------------- Release planner ---------------- */
+let relText='';
+function buildRelease(){
+  const st=parse($('#cycleStart').value);if(!st){toast('Pick the Single 1 date');return}
+  const n=+$('#cycleN').value,pre=+$('#preDays').value,t=today();
+  const items=[];
+  for(let c=0;c<n;c++){for(let k=0;k<4;k++)items.push({type:'single',label:`Single ${c*4+k+1}`,d:add(st,c*112+k*28)});items.push({type:'album',label:`Full-length album ${c+1}`,d:add(st,c*112+112)})}
+  const nextIdx=items.findIndex(i=>i.d>=t);
+  relText='';
+  const html=items.map((it,i)=>{
+    const cls=`tl ${it.type==='album'?'album':''} ${it.d<t?'past':''} ${i===nextIdx?'next':''}`;
+    let li='';
+    if(it.type==='single'){
+      const mv=nearestDow(it.d,[6,0]),party=nearestDow(it.d,[2]);
+      li=`<li><b>Start playing the A-side:</b> ${fmt(add(it.d,-pre))}</li><li><b>Music video (Sat/Sun):</b> ${fmt(mv)}</li><li><b>Release party (Tuesday):</b> ${fmt(party)}</li><li><b>Move to encore (3rd week):</b> ${fmt(add(it.d,14))} – ${fmt(add(it.d,20))}</li><li><b>Counts for singles ranking until:</b> ${fmt(add(it.d,112))}</li>`;
+      relText+=`${it.label} — ${fmt(it.d)} | A-side from ${fmt(add(it.d,-pre))} | MV ${fmt(mv)} | Party ${fmt(party)}\n`;
+    }else{
+      li=`<li><b>Counts for album ranking until:</b> ${fmt(add(it.d,168))}</li>`;
+      relText+=`${it.label} — ${fmt(it.d)}\n`;
+    }
+    const dd=diff(t,it.d);
+    return `<div class="${cls}"><h4>${it.type==='album'?'📀':'💿'} ${it.label}<span>${fmt(it.d)} · ${dd>0?'in '+dd+' days':dd===0?'today':Math.abs(dd)+' days ago'}</span></h4><ul>${li}</ul></div>`;
+  }).join('');
+  $('#relOut').style.display='block';
+  $('#relOut').innerHTML=`<h3>Your release calendar</h3><p class="sub">Highlighted = next upcoming release. Remember the in-game Christmas period gives record sales a 15% boost.</p><div class="timeline">${html}</div>`;
+}
+function copyRelease(){if(!relText){toast('Build the calendar first');return}navigator.clipboard.writeText(relText).then(()=>toast('Calendar copied'))}
+
+/* ---------------- Repertoire ---------------- */
+function calcRep(){
+  const st=parse($('#repStart').value);if(!st){toast('Pick a date');return}
+  const d=diff(st,today()),lim=add(st,26),rot=add(st,56),pct=Math.min(100,Math.max(0,d/56*100));
+  const state=d>=56?'<span class="status bad">Rotation due</span>':d>=26?'<span class="status warn">Natural limit reached — boost with stadiums</span>':d>=0?'<span class="status ok">Growing naturally</span>':'<span class="status ok">Not started yet</span>';
+  $('#repOut').innerHTML=`<div class="row" style="justify-content:space-between"><div><small style="color:var(--muted)">Change your repertoire on</small><div class="big">${fmt(rot)}</div></div>${state}</div>
+  <div class="bar" style="height:12px;margin-top:14px"><i style="width:${pct}%"></i></div>
+  <div class="row" style="justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px"><span>Day 0</span><span>Day 26 · limit</span><span>Day 56 · rotate</span></div>
+  <div class="timeline" style="margin-top:16px">
+    <div class="tl ${d>=0?'past':''}"><h4>Repertoire set<span>${fmt(st)}</span></h4></div>
+    <div class="tl ${d>=26?'past':'next'}"><h4>Natural popularity limit (~day 26)<span>${fmt(lim)}</span></h4><ul><li>From here, stadium shows give the extra boost.</li></ul></div>
+    <div class="tl album ${d>=56?'next':''}"><h4>Rotate repertoire (day 56 · one game year)<span>${fmt(rot)}</span></h4><ul><li>${d<56?Math.max(0,56-d)+' days to go':'Overdue by '+(d-56)+' days'}</li></ul></div>
+  </div>`;
+}
+function calcBuy(){const n=+$('#buyN').value||0,p=+$('#buyP').value||0;$('#buyOut').innerHTML=`<small style="color:var(--muted)">Estimated cost</small><div class="big">${(n*p).toLocaleString(undefined,{maximumFractionDigits:1})}M</div><p class="sub" style="margin:4px 0 0">${n} songs × ~${p}M. Guide reference: 30M–33M for a 23/24 repertoire.</p>`}
+
+/* ---------------- Shows ---------------- */
+function drawLadder(){
+  const v=$('#ladderIn').value===''?null:+$('#ladderIn').value;
+  const nxt=v===null?null:GOALS.find(g=>g[0]>v);
+  $('#ladder').innerHTML=GOALS.map(g=>`<div class="rung ${v!==null&&v>=g[0]?'hit':''} ${nxt&&nxt[0]===g[0]?'goal':''}"><b>${g[0]}/26</b>${g[1]}</div>`).join('');
+  $('#ladderMsg').innerHTML=v===null?'Enter your rating to see your next milestone.':nxt?`Next milestone: <b>${nxt[1]} (${nxt[0]}/26)</b> — ${nxt[0]-v} point${nxt[0]-v>1?'s':''} away. Reaching GSG needs the essential attributes, 5-star skills, strong songs and a well-organised setlist.`:'You\'ve reached GSG. 🎉';
+}
+$('#songGrid').innerHTML=Array.from({length:11},(_,i)=>`<div><label>${i===10?'Song 11':'Song '+(i+1)}</label><input type="number" min="0" max="24" step="0.5" class="sq" placeholder="—"></div>`).join('');
+function checkSet(){
+  const ev=+$('#slEv').value,ev21=+$('#slEv21').value,leave=$('#slLeave').classList.contains('on'),enc=$('#slEncore').classList.contains('on');
+  const qs=$$('.sq').map(i=>i.value).filter(v=>v!=='').map(Number);
+  const avg=qs.length?qs.reduce((a,b)=>a+b,0)/qs.length:null;
+  const out=[];
+  out.push(ev===9?['ok','9 stage events ✓']:['warn',`${ev} stage events — usual structure is 9`]);
+  out.push(leave?['ok','Leave Stage included ✓']:['bad','Leave Stage should be one of the 9 events']);
+  out.push(ev21>=ev&&ev>0?['ok','All events use 2 skills + 1 attribute ✓']:['warn',`${ev21}/${ev} events use 2 skills + 1 attribute — prefer those`]);
+  out.push(qs.length===11?['ok','11 songs ✓']:['warn',`${qs.length} songs filled — usual structure is 11`]);
+  out.push(enc?['ok','Encore chosen ✓']:['warn','Pick 1 of the 11 songs as the encore']);
+  if(avg!==null)out.push(avg>=24?['ok',`Average quality ${avg.toFixed(2)} — ideal ✓`]:avg>23?['ok',`Average quality ${avg.toFixed(2)} — above 23 ✓ (24/24 is ideal)`]:['bad',`Average quality ${avg.toFixed(2)} — aim above 23`]);
+  $('#setOut').innerHTML=out.map(([s,t])=>`<div style="margin-bottom:6px"><span class="status ${s}">${t}</span></div>`).join('');
+}
+function checkStadium(){
+  const f=$('#stFame').value===''?null:+$('#stFame').value,t=$('#stTix').value===''?null:Math.min(35000,+$('#stTix').value),d=$('#stDays').value===''?null:+$('#stDays').value;
+  const o=[];
+  if(f!==null)o.push(f>=14?['ok',`Fame ${f}: stadium-ready (recommended from ~14–15)`]:['warn',`Fame ${f}: recommended to start at ~14–15 city fame`]);
+  if(t!==null){
+    if(t>=33000)o.push(['ok',`${t.toLocaleString()} tickets → maximum stadium benefit (~4%–6% song popularity)`]);
+    else{const gap=33000-t;o.push(['warn',`${t.toLocaleString()} tickets → reduced benefit; ${gap.toLocaleString()} below the ~33,000 needed for the maximum`]);}
+    if(t>=24000&&t<=28000)o.push(['ok','24k–28k range: may already take the repertoire to ~77% popularity — enough ceiling for GSG with the right foundation']);
+  }
+  if(d!==null)o.push(d>=26?['ok',`Day ${d}: past the ~26-day natural limit — stadiums are the boost you need now`]:['warn',`Day ${d}: repertoire is still growing on its own (natural limit ~day 26)`]);
+  if(!o.length)o.push(['warn','Fill at least one field']);
+  $('#stOut').innerHTML=o.map(([s,x])=>`<div style="margin-bottom:6px"><span class="status ${s}">${x}</span></div>`).join('')+`<div class="note">Stadium sales are capped at 35,000 tickets.</div>`;
+}
+
+/* ---------------- Ranking ---------------- */
+$('#rankAreas').innerHTML=[['⭐','Fame','Current global fame'],['🎤','Shows','Best show in the last game year'],['📀','Albums','Full-length sales, last 3 game years'],['💿','Singles','Single sales, last 2 game years'],['📻','Radio','Highest current chart position']].map(([i,t,s])=>`<div class="tile" style="cursor:default"><div class="ic">${i}</div><b>${t}</b><span>${s}</span></div>`).join('');
+function calcRank(){
+  const a1=parse($('#alb1').value),a2=parse($('#alb2').value),s=parse($('#sgl').value),t=today();let h='';
+  if(a1&&a2){
+    const [p,l]=a1<a2?[a1,a2]:[a2,a1];const end=add(p,168);
+    if(l>=end)h+=`<div class="rec p1"><div class="ico">⚠️</div><div><b>No Full Effect</b><p>The previous album stopped counting on ${fmt(end)}, before the latest one came out (${diff(p,l)} days apart). Keep releases within 168 days so they overlap — the standard 112-day cadence does this.</p></div></div>`;
+    else{const len=diff(l,end),act=t>=l&&t<end,left=diff(t,end);
+      h+=`<div class="score"><div class="kpi"><small>Full Effect starts</small><b>${fmt(l).slice(5)}</b></div><div class="kpi"><small>Full Effect ends</small><b>${fmt(end).slice(5)}</b></div><div class="kpi"><small>Window length</small><b>${len} days</b></div><div class="kpi"><small>Status</small><b style="font-size:22px">${act?'ACTIVE · '+left+'d left':t<l?'Upcoming':'Ended'}</b></div></div>
+      <div class="rec p3"><div class="ico">🏆</div><div><b>Your peak window</b><p>Both albums add points at the same time from ${fmt(l)} to ${fmt(end)} — your best chance to peak in your genre ranking and in the WIW. On the 112-day cadence the next album lands on ${fmt(add(l,112))}, while this one is still counting (until ${fmt(add(l,168))}).</p></div></div>`;}
+  }else h+=`<p class="sub">Add both album dates to see the Full Effect window.</p>`;
+  if(s)h+=`<div class="rec p2" style="margin-top:12px"><div class="ico">💿</div><div><b>Single counts until ${fmt(add(s,112))}</b><p>Singles add to the ranking for 2 game years (112 days). ${diff(t,add(s,112))>0?diff(t,add(s,112))+' days left.':'No longer counting.'}</p></div></div>`;
+  $('#rankOut').innerHTML=h;
+}
+
+/* ---------------- Guide content ---------------- */
+const G=[
+ ['s1','1. Essential Attributes',`<p>The essential attributes for a band-focused character are <b>Musicality, Intelligence, Charm, Looks, Voice</b> and <b>Constitution</b>.</p><p>They support the character's musical career and should be developed together with the relevant skills. There is no fixed priority order — it depends on the character's role and the band's current needs.</p>`],
+ ['s2','2. Essential Skills · Stage Performance',`<p>To work toward a 4.5-star stage performance, the character should have:</p><ul><li>The relevant genre skill (Pop, Electronica, Rock, or another genre)</li><li>The basic instrument skill and the corresponding specific instrument skill</li><li>Basic Showmanship</li><li>Professional Showmanship</li><li>Basic Sex Appeal</li><li>Fashion</li></ul><p>Instrument skills must match the role: e.g. Basic Singing + Lead Vocals; Basic Dancing + Professional Dancing. A Lead Vocals + Dancer needs both paths.</p>`],
+ ['s22','2.2 How Stage Events Work',`<p>Stage events are in-game events based on combinations of skills and attributes for each genre. They are <b>not rehearsed</b> — songs are.</p><p>A solo artist performs every stage event. From a duo onward, one member can perform all stage events while the others only need the essential skills for the desired stage performance rating.</p>`],
+ ['s23','2.3 Media Skills',`<p>The main media specialization is <b>Spin Doctor Mastery</b>, built through Basic Media Manipulation, Public Relations and Rhetoric.</p>`],
+ ['s24','2.4 Record Production Skills',`<p>Basic Record Production plus the genre skill for the genre being produced.</p>`],
+ ['s25','2.5 Songwriting Skills',`<p>Basic Composing, Basic Lyrics, and Composing Floorfillers or another composing specialization according to the band's needs.</p>`],
+ ['s26','2.6 Music Video Skills & Support Characters',`<p>Basic Acting, Basic Photography and Motion Picture Photography. Basic Photography is a prerequisite for Motion Picture Photography.</p><p>The game gets easier with more than one character on the account: a support character can compose songs, produce albums and direct music videos, so the main character doesn't need production or direction skills.</p>`],
+ ['s3','3. Game Calendar and Release Cycle',`<p>One game year lasts <b>56 days</b>. Standard plan:</p><ul><li>One single every 28 days</li><li>Music video on Saturday or Sunday</li><li>Single release party on Tuesday</li><li>One full-length album every 112 days</li></ul><table><tr><th>Release</th><th>Timing</th></tr><tr><td>Single 1</td><td>Day 0</td></tr><tr><td>Single 2</td><td>Day 28</td></tr><tr><td>Single 3</td><td>Day 56</td></tr><tr><td>Single 4</td><td>Day 84</td></tr><tr><td>Full-Length Album</td><td>Day 112</td></tr></table>`],
+ ['s4','4. Ranking',`<ul><li><b>Fame</b> — current global fame</li><li><b>Shows</b> — best show one game year into the past</li><li><b>Full-Length Albums</b> — total sales from full-length records released in the last three game years</li><li><b>Singles</b> — total sales from singles released in the last two game years</li><li><b>Radio</b> — highest current radio chart position</li></ul>`],
+ ['s5','5. Full Effect',`<p>The Full Effect happens when the sales of your last two albums overlap — both contributing to your ranking score at the same time, because the album part of the ranking considers sales from the last three game years.</p><p>That is when you have the best chance to reach your peak ranking position, both in your genre ranking and in the WIW.</p>`],
+ ['s6','6. Setlist',`<p>Prefer stage events that require two skills and one attribute. Usual show structure:</p><ul><li>9 stage events, including Leave Stage</li><li>11 songs</li><li>1 of the 11 songs used as the encore</li></ul><p>Prefer original songs with an average quality above 23, ideally 24/24.</p>`],
+ ['s7','7. Band Formations',`<p><b>Solo</b> — easiest media gains and exposure; no dependence on others. But everything is done alone, every stage event is yours, and a full 26/26 repertoire is extremely difficult — not essential for ranking, but a major challenge for Big Bang or Popopalooza. The current Popmundo Festival format requires only three hits.</p><p><b>Duo</b> — workload divided between two; easier to gather songs; one member can cover stage events. XP and gains still need careful management, both rehearse, and a top repertoire can still be hard.</p><p class="open-sec"><b>Trio</b> — to be completed by a contributor with direct trio experience.</p><p><b>Quartet</b> — more songs and hits, stronger repertoire, stage events can be concentrated on one member. More rehearsing, harder media coordination; four members together have the media efficiency of one solo artist.</p><p><b>Quintet</b> — the current meta. Easiest to gather songs and hits, workload spread over five. Downside: five characters rehearsing and coordinating media.</p>`],
+ ['s8','8. Singles and Sales',`<p>A single has an A-side and a B-side.</p><ul><li><b>A-side</b> — the main track; should gain as much popularity as possible. Generally 26/26. Solo artists and duos are advised to buy from the song market when necessary.</li><li><b>B-side</b> — the secondary track; no more than the 18% popularity ceiling.</li></ul><p>Both should be recorded in the currently popular subgenre: <b>Charts &gt; Genre Popularity &gt; Subgenre</b>.</p>`],
+ ['s9','9. Performing the A-Side Before Release',`<p>Begin performing the main track according to your needs and strategy. Bands that usually sell around 10,000 tickets and run a double tour commonly start 15–18 days before release. During the third week, the current single can move to the encore while preparing the next one.</p>`],
+ ['s10','10. Sales as a Long-Term Process',`<p>Sales depend on consistency. <b>Good show ratings + exposure + popularity = more sales</b> — a cascading effect over time.</p>`],
+ ['s11','11. Shows and How to Reach GSG',`<p>GSG (God Smackingly Glorious) is the 26/26 rating. With essential attributes, 5-star skills, strong songs and an organised setlist it should not be difficult — it is a consequence of preparation. Gradual goals: Splendid 15/26 → Perfect 21/26 → Earth Shaking 24/26 → GSG 26/26.</p>`],
+ ['s12','12. Stadiums',`<p>A repertoire usually reaches its natural limit after ~26 days; stadiums provide the extra boost — roughly 4%–6% song popularity according to ticket sales, capped at 35,000 tickets. Maximum benefit needs ~33,000+ tickets; below that, the gain is reduced.</p><p>Start stadiums at ~14–15 city fame. At that level the band may sell 24,000–28,000 tickets, which may take the repertoire to ~77% popularity — already enough ceiling for GSG with the right foundation.</p>`],
+ ['s13','13. Repertoire Rotation',`<p>Change repertoires every <b>56 days</b> (one game year).</p>`],
+ ['s14','14. Planning the First Tour',`<p>Don't start the first tour with an original repertoire — early ticket sales are too low. Use covers or purchased songs. A purchased 23/24 repertoire may cost ~30M–33M (≈3M per song).</p>`],
+ ['s15','15. Planning Later Tours',`<p>From the second tour onward, replace the repertoire according to your needs; ticket sales should be better and the new repertoire's popularity can rise normally through touring.</p>`],
+ ['s16','16. Useful Game Fact',`<p>During the in-game Christmas period, record sales receive a <b>15% boost</b>.</p>`],
+ ['s17','17. Open Sections for Contributors',`<p class="open-sec">Trio advantages and disadvantages · any corrections or additions from direct experience. Contributors should add only what they know from direct game experience; unconfirmed mechanics stay marked for review.</p>`]
+];
+let openId=null;
+function renderGuide(){
+  const q=($('#gq').value||'').trim().toLowerCase();
+  const hl=h=>q?h.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')+'<'):h;
+  const list=G.filter(([id,t,b])=>!q||(t+b).toLowerCase().includes(q));
+  $('#guideOut').innerHTML=list.length?list.map(([id,t,b])=>`<details class="gsec" id="g-${id}" ${q||openId===id?'open':''}><summary>${t}</summary><div class="gb">${hl(b)}</div></details>`).join(''):'<p class="sub">No matches.</p>';
+}
+function openGuide(id){openId=id;$('#gq').value='';go('guide');setTimeout(()=>{const e=$('#g-'+id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+
+/* init */
+const td=iso(today());['#repStart','#cycleStart'].forEach(s=>$(s).value=td);
+showStep();drawLadder();
+</script>
+</body>
+</html>
